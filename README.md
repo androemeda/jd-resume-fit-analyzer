@@ -1,4 +1,4 @@
-<img width="633" height="307" alt="Screenshot 2026-06-03 at 12 42 35 AM" src="https://github.com/user-attachments/assets/00a39470-b75e-413e-8ef8-c63a77e86221" /># JD-Resume Fit Analyzer
+# JD-Resume Fit Analyzer
 An agentic n8n workflow that analyzes how well a resume matches a job description using AI scoring and deterministic routing.
 
 ## Problem Statement
