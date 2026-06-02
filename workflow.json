@@ -42,118 +42,6 @@
         "responses": {
           "values": [
             {
-              "content": "=You are a resume screening expert. Analyze the resume against the job description and return ONLY a JSON object, nothing else, no markdown, no explanation.\n\nJob Description:\n{{ $json[\"Job Description\"] }}\n\nResume:\n{{ $json[\"Your Resume\"] }}\n\nReturn this exact JSON structure:\n{\n  \"score\": <number from 0 to 100>,\n  \"matched_skills\": [<list of skills found in both JD and resume>],\n  \"missing_skills\": [<list of skills required in JD but missing in resume>],\n  \"experience_gap\": \"<one sentence about experience level match>\",\n  \"summary\": \"<2 sentence overall assessment>\"\n}"
-            }
-          ]
-        },
-        "builtInTools": {},
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 2.3,
-      "position": [
-        208,
-        0
-      ],
-      "id": "63ba4dea-bce5-4e1e-a1f5-8eaeff03604b",
-      "name": "Message a model",
-      "credentials": {
-        "openAiApi": {
-          "id": "ZVyRibmqbna9BIrR",
-          "name": "OpenAI account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsCode": "const item = $input.item.json;\nconst rawText = item.output[0].content[0].text;\nconst parsed = JSON.parse(rawText);\n\nreturn {\n  json: {\n    score: parsed.score,\n    matched_skills: parsed.matched_skills,\n    missing_skills: parsed.missing_skills,\n    experience_gap: parsed.experience_gap,\n    summary: parsed.summary\n  }\n};"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        560,
-        0
-      ],
-      "id": "862b26d0-d4ed-4550-b37a-4c4477fca546",
-      "name": "Code in JavaScript"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "aff1b5a3-81ea-43c7-880c-9ea0ca5f9b85",
-              "leftValue": "={{ $json.score }}",
-              "rightValue": 75,
-              "operator": {
-                "type": "number",
-                "operation": "gte"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        768,
-        0
-      ],
-      "id": "53d17175-10d6-46ed-b8c8-df560e44d0d1",
-      "name": "If"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "0a88628e-614a-429b-8e0b-d403df2400a7",
-              "leftValue": "={{ $json.score }}",
-              "rightValue": 50,
-              "operator": {
-                "type": "number",
-                "operation": "gte"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        976,
-        96
-      ],
-      "id": "8a794464-1316-4ff9-b715-32e92fd63f8c",
-      "name": "If1"
-    },
-    {
-      "parameters": {
-        "modelId": {
-          "__rl": true,
-          "value": "gpt-4o-mini",
-          "mode": "list",
-          "cachedResultName": "GPT-4O-MINI"
-        },
-        "responses": {
-          "values": [
-            {
               "content": "=You are a career coach. The candidate scored {{ $json.score }}/100 — a STRONG FIT.\n\nMatched skills: {{ $json.matched_skills }}\nMissing skills: {{ $json.missing_skills }}\nExperience gap: {{ $json.experience_gap }}\nSummary: {{ $json.summary }}\n\nWrite a short, encouraging message (3-4 sentences) telling them they are a strong fit, what makes them stand out, and one small suggestion to make their application even stronger."
             }
           ]
@@ -331,6 +219,118 @@
       "id": "93a70489-c1a6-4c4b-a023-949ecd1547c5",
       "name": "Show Moderate Result",
       "webhookId": "cf902b01-8890-4943-8c65-34c0202d8616"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are a resume screening expert. Analyze the resume against the job description and return ONLY a JSON object, nothing else, no markdown, no explanation.\n\nJob Description:\n{{ $json[\"Job Description\"] }}\n\nResume:\n{{ $json[\"Your Resume\"] }}\n\nReturn this exact JSON structure:\n{\n  \"score\": <number from 0 to 100>,\n  \"matched_skills\": [<list of skills found in both JD and resume>],\n  \"missing_skills\": [<list of skills required in JD but missing in resume>],\n  \"experience_gap\": \"<one sentence about experience level match>\",\n  \"summary\": \"<2 sentence overall assessment>\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "63ba4dea-bce5-4e1e-a1f5-8eaeff03604b",
+      "name": "AI Resume Scorer",
+      "credentials": {
+        "openAiApi": {
+          "id": "ZVyRibmqbna9BIrR",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.item.json;\nconst rawText = item.output[0].content[0].text;\nconst parsed = JSON.parse(rawText);\n\nreturn {\n  json: {\n    score: parsed.score,\n    matched_skills: parsed.matched_skills,\n    missing_skills: parsed.missing_skills,\n    experience_gap: parsed.experience_gap,\n    summary: parsed.summary\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "862b26d0-d4ed-4550-b37a-4c4477fca546",
+      "name": "Parse JSON Output"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aff1b5a3-81ea-43c7-880c-9ea0ca5f9b85",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 75,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        768,
+        0
+      ],
+      "id": "53d17175-10d6-46ed-b8c8-df560e44d0d1",
+      "name": "Strong Fit Router (>=75)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0a88628e-614a-429b-8e0b-d403df2400a7",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        96
+      ],
+      "id": "8a794464-1316-4ff9-b715-32e92fd63f8c",
+      "name": "Moderate Fit Router (>=50)"
     }
   ],
   "pinData": {},
@@ -339,65 +339,7 @@
       "main": [
         [
           {
-            "node": "Message a model",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Message a model": {
-      "main": [
-        [
-          {
-            "node": "Code in JavaScript",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in JavaScript": {
-      "main": [
-        [
-          {
-            "node": "If",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "If": {
-      "main": [
-        [
-          {
-            "node": "Strong Fit Feedback",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "If1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "If1": {
-      "main": [
-        [
-          {
-            "node": "Moderate Fit Feedback",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Weak Fit Feedback",
+            "node": "AI Resume Scorer",
             "type": "main",
             "index": 0
           }
@@ -469,6 +411,64 @@
           }
         ]
       ]
+    },
+    "AI Resume Scorer": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON Output": {
+      "main": [
+        [
+          {
+            "node": "Strong Fit Router (>=75)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strong Fit Router (>=75)": {
+      "main": [
+        [
+          {
+            "node": "Strong Fit Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Moderate Fit Router (>=50)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Moderate Fit Router (>=50)": {
+      "main": [
+        [
+          {
+            "node": "Moderate Fit Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Weak Fit Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -476,7 +476,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "c682ded5-3bf3-465a-bcad-b55ac6e89657",
+  "versionId": "772fb747-d945-4727-bce9-235a160724a6",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "337938309870b7f0fde7cae430cd91fd83dd99df05f0fc74231fcd19ae14178b"
